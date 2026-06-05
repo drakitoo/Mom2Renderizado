@@ -1,0 +1,378 @@
+.actividades-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+  padding: 100px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.actividades-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(100, 150, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.actividades-header {
+  max-width: 1200px;
+  margin: 0 auto 50px;
+  position: relative;
+  z-index: 2;
+}
+
+.actividades-title {
+  font-size: 56px;
+  font-weight: 900;
+  color: #d4af37;
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+  animation: slideInDown 0.6s ease-out;
+}
+
+/* Estadísticas */
+.stats-grid {
+  width: 100%;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(30, 35, 60, 0.8) 0%, rgba(20, 25, 50, 0.8) 100%) !important;
+  backdrop-filter: blur(15px);
+  border-radius: 18px !important;
+  padding: 35px 25px !important;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(212, 175, 55, 0.15) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+.stat-card:hover::before {
+  transform: scaleX(1);
+}
+
+.stat-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 16px 48px rgba(212, 175, 55, 0.25), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  background: linear-gradient(135deg, rgba(40, 45, 70, 0.9) 0%, rgba(30, 35, 60, 0.9) 100%) !important;
+}
+
+.stat-number {
+  font-size: 48px;
+  font-weight: 900;
+  color: #d4af37;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #a0a0a0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* Formulario */
+.form-card {
+  max-width: 1200px;
+  margin: 0 auto 50px;
+  background: linear-gradient(135deg, rgba(30, 35, 60, 0.9) 0%, rgba(20, 25, 50, 0.9) 100%) !important;
+  backdrop-filter: blur(20px);
+  border-radius: 20px !important;
+  padding: 45px !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(212, 175, 55, 0.15) !important;
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.form-title {
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 30px;
+  color: #d4af37;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+.input-tarea {
+  border-radius: 12px !important;
+  border: 2px solid rgba(212, 175, 55, 0.2) !important;
+  padding: 14px 18px !important;
+  font-size: 16px !important;
+  transition: all 0.3s ease !important;
+  background: rgba(15, 20, 40, 0.6) !important;
+  color: #ffffff !important;
+}
+
+.input-tarea::placeholder {
+  color: #707070 !important;
+}
+
+.input-tarea:hover {
+  border-color: #d4af37 !important;
+  background: rgba(20, 25, 50, 0.8) !important;
+}
+
+.input-tarea:focus {
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2) !important;
+  background: rgba(20, 25, 50, 0.8) !important;
+}
+
+.select-prioridad {
+  border-radius: 12px !important;
+}
+
+.select-prioridad :global(.ant-select-selector) {
+  border-radius: 12px !important;
+  border: 2px solid #e8e8e8 !important;
+  padding: 8px 14px !important;
+  font-size: 16px !important;
+  background: #f8f9ff !important;
+  transition: all 0.3s ease !important;
+}
+
+.select-prioridad :global(.ant-select-selector):hover {
+  border-color: #667eea !important;
+}
+
+.btn-agregar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  color: white !important;
+  height: 48px !important;
+}
+
+.btn-agregar:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5) !important;
+}
+
+.btn-agregar:active {
+  transform: translateY(-1px) !important;
+}
+
+/* Tareas */
+.tareas-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 40px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+/* Tarjeta de tarea */
+.tarea-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 16px !important;
+  padding: 28px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.tarea-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.tarea-card:hover::before {
+  transform: scaleY(1);
+}
+
+.tarea-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(102, 126, 234, 0.2) !important;
+}
+
+.tarea-card.completada {
+  background: linear-gradient(135deg, #f0f4ff 0%, #f8faff 100%) !important;
+  opacity: 0.85;
+}
+
+.tarea-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+}
+
+.tarea-nombre {
+  color: #333;
+  font-weight: 600;
+  flex: 1;
+  word-break: break-word;
+  transition: all 0.3s ease;
+}
+
+.tarea-nombre.completada {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.check-icon {
+  font-size: 22px;
+  color: #52c41a;
+  flex-shrink: 0;
+  animation: bounce 0.6s ease-out;
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.prioridad-tag {
+  border-radius: 8px !important;
+  border: none !important;
+  color: white !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  font-size: 13px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Animations */
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .actividades-wrapper {
+    padding: 60px 20px 40px;
+  }
+
+  .actividades-title {
+    font-size: 36px;
+    margin-bottom: 30px;
+  }
+
+  .form-card {
+    padding: 25px !important;
+  }
+
+  .form-title {
+    font-size: 20px;
+  }
+
+  .section-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .tarea-card {
+    padding: 20px !important;
+  }
+
+  .stat-card {
+    padding: 20px !important;
+  }
+
+  .stat-number {
+    font-size: 36px;
+  }
+}
+
+  .form-card {
+    padding: 20px !important;
+  }
+
+  .form-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .tarea-card {
+    padding: 16px !important;
+  }
+
+  .section-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+}

@@ -1,0 +1,140 @@
+.navbar {
+  background: linear-gradient(180deg, rgba(15, 18, 45, 0.95) 0%, rgba(10, 14, 39, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(200, 180, 100, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 26px;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+  margin-right: 50px;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+.navbar-icon {
+  font-size: 30px;
+  color: #d4af37;
+  animation: glow 2s ease-in-out infinite;
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+}
+
+@keyframes glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.8));
+  }
+}
+
+.navbar-title {
+  color: #d4af37;
+  font-weight: 900;
+  text-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+  letter-spacing: 1.5px;
+}
+
+.navbar-menu {
+  background: transparent !important;
+  border-bottom: none !important;
+  flex: 1;
+  display: flex !important;
+}
+
+.navbar-menu :global(.ant-menu-item) {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-weight: 600;
+  padding: 0 20px !important;
+  border-bottom: 3px solid transparent !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+}
+
+.navbar-menu :global(.ant-menu-item)::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #d4af37, #f0e68c);
+  transition: width 0.3s ease;
+}
+
+.navbar-menu :global(.ant-menu-item):hover {
+  color: white !important;
+}
+
+.navbar-menu :global(.ant-menu-item):hover::after {
+  width: 100%;
+}
+
+.navbar-menu :global(.ant-menu-item-selected) {
+  color: white !important;
+  border-bottom-color: transparent !important;
+  background: transparent !important;
+}
+
+.navbar-menu :global(.ant-menu-item-selected)::after {
+  width: 100%;
+}
+
+.navbar-menu :global(.ant-menu-item a) {
+  color: inherit !important;
+  font-weight: 600;
+}
+
+.navbar-menu :global(.anticon) {
+  margin-right: 8px;
+  font-size: 16px;
+  color: #d4af37;
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 20px;
+  }
+
+  .navbar-brand {
+    margin-right: 20px;
+    font-size: 18px;
+    gap: 10px;
+  }
+
+  .navbar-icon {
+    font-size: 20px;
+  }
+
+  .navbar-menu {
+    flex-wrap: wrap;
+  }
+
+  .navbar-menu :global(.ant-menu-item) {
+    padding: 0 10px !important;
+    font-size: 12px;
+  }
+}

@@ -16,13 +16,7 @@ export class PrismaService extends PrismaClient implements OnModuleDestroy, OnMo
     }
 
     async onModuleInit() {
-        try {
-            await this.$connect();
-            console.log('✅ Conexión a PostgreSQL exitosa');
-        } catch (error) {
-            console.error('❌ Error conectando a PostgreSQL:', error);
-            throw error;
-        }
+        await this.$connect();
     }
     async onModuleDestroy() {
         await this.$disconnect();
